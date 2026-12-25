@@ -4,88 +4,174 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Watch Work Intro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
     body {
       min-height: 100vh;
-      background: radial-gradient(circle at top, #181f38 0%, #0b0f19 60%, #06080f 100%);
+      background-color: #050814;
       color: #f8fafc;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 24px 16px;
+      padding: 28px 16px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Animated Ambient Background Orbs */
+    .bg-glow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(110px);
+      opacity: 0.45;
+      animation: floatOrb 12s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 420px;
+      height: 420px;
+      background: #4f46e5;
+      top: -120px;
+      left: -100px;
+    }
+
+    .orb-2 {
+      width: 380px;
+      height: 380px;
+      background: #e11d48;
+      bottom: -100px;
+      right: -80px;
+      animation-delay: -5s;
+    }
+
+    .orb-3 {
+      width: 280px;
+      height: 280px;
+      background: #06b6d4;
+      top: 40%;
+      left: 55%;
+      opacity: 0.2;
+      animation-delay: -2s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(40px, 30px) scale(1.12); }
+    }
+
+    /* Subtle Grid Overlay */
+    .grid-pattern {
+      position: fixed;
+      inset: 0;
+      background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+      mask-image: radial-gradient(circle at center, black 40%, transparent 90%);
     }
 
     .container {
       width: 100%;
-      max-width: 900px;
+      max-width: 920px;
       text-align: center;
+      position: relative;
+      z-index: 1;
     }
 
+    /* Premium Pulsing Badge */
     .badge {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      background: rgba(239, 68, 68, 0.14);
-      border: 1px solid rgba(239, 68, 68, 0.35);
-      color: #fca5a5;
-      padding: 6px 16px;
+      gap: 9px;
+      background: rgba(244, 63, 94, 0.14);
+      border: 1px solid rgba(244, 63, 94, 0.4);
+      backdrop-filter: blur(12px);
+      color: #fda4af;
+      padding: 7px 18px;
       border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 0.4px;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
       text-transform: uppercase;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
+      box-shadow: 0 0 24px rgba(244, 63, 94, 0.2);
     }
 
     .dot {
       width: 8px;
       height: 8px;
-      background-color: #ef4444;
+      background-color: #fb7185;
       border-radius: 50%;
+      box-shadow: 0 0 10px #fb7185;
       animation: pulse 1.5s infinite;
     }
 
     @keyframes pulse {
       0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(0.85); }
+      50% { opacity: 0.4; transform: scale(0.8); }
     }
 
+    /* Gradient Headline */
     h1 {
-      font-size: clamp(22px, 4vw, 34px);
-      font-weight: 700;
-      line-height: 1.3;
-      color: #ffffff;
-      margin-bottom: 24px;
-      padding: 0 8px;
+      font-size: clamp(23px, 4.2vw, 38px);
+      font-weight: 800;
+      line-height: 1.28;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #ffffff 0%, #e2e8f0 55%, #a5b4fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 28px;
+      padding: 0 6px;
+    }
+
+    /* Glassmorphism Video Card with Glow Border */
+    .video-card-outer {
+      position: relative;
+      padding: 2px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.65), rgba(244, 63, 94, 0.45), rgba(6, 182, 212, 0.45));
+      box-shadow: 0 30px 70px -15px rgba(0, 0, 0, 0.85),
+                  0 0 40px rgba(79, 70, 229, 0.22);
     }
 
     .video-card {
-      background: #111827;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 16px;
-      padding: 10px;
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+      background: rgba(11, 16, 30, 0.92);
+      backdrop-filter: blur(20px);
+      border-radius: 20px;
+      padding: 12px;
       overflow: hidden;
     }
 
     .video-wrapper {
       position: relative;
       width: 100%;
-      padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+      padding-bottom: 56.25%; /* 16:9 */
       height: 0;
-      border-radius: 10px;
+      border-radius: 13px;
       overflow: hidden;
       background: #000;
     }
 
+    .video-wrapper #player,
     .video-wrapper iframe {
       position: absolute;
       top: 0;
@@ -95,39 +181,136 @@
       border: 0;
     }
 
+    /* End Screen Overlay */
+    .end-message-overlay {
+      display: none;
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(30, 27, 75, 0.96) 0%, rgba(5, 8, 20, 0.98) 100%);
+      backdrop-filter: blur(12px);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      text-align: center;
+      z-index: 10;
+      animation: fadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .end-message-overlay.show {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .call-icon-ring {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #22c55e, #10b981);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      margin-bottom: 18px;
+      box-shadow: 0 0 32px rgba(16, 185, 129, 0.5);
+      animation: ringPulse 2s infinite;
+    }
+
+    @keyframes ringPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+      70% { box-shadow: 0 0 0 18px rgba(16, 185, 129, 0); }
+    }
+
+    .end-badge {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #6ee7b7;
+      margin-bottom: 10px;
+    }
+
+    .end-title {
+      font-size: clamp(19px, 3.2vw, 27px);
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.4;
+      max-width: 580px;
+      margin-bottom: 22px;
+    }
+
+    .rewatch-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #f8fafc;
+      padding: 11px 24px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .rewatch-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-1px);
+    }
+
+    /* Footer Info Bar inside Card */
     .meta-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 10px;
-      padding: 14px 6px 4px;
+      gap: 12px;
+      padding: 14px 8px 4px;
       font-size: 13px;
-      color: #94a3b8;
     }
 
     .duration-tag {
-      background: rgba(255, 255, 255, 0.07);
-      padding: 4px 10px;
-      border-radius: 6px;
-      color: #e2e8f0;
-      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(99, 102, 241, 0.14);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      padding: 5px 12px;
+      border-radius: 8px;
+      color: #c7d2fe;
+      font-weight: 600;
     }
 
     .fallback-link {
-      color: #60a5fa;
+      color: #93c5fd;
       text-decoration: none;
       font-weight: 500;
-      transition: color 0.2s;
+      transition: all 0.2s;
     }
 
     .fallback-link:hover {
-      color: #93c5fd;
+      color: #ffffff;
       text-decoration: underline;
+    }
+
+    /* Mobile optimization */
+    @media (max-width: 480px) {
+      .video-card { padding: 8px; }
+      .meta-row { justify-content: center; text-align: center; }
+      .call-icon-ring { width: 58px; height: 58px; font-size: 26px; }
     }
   </style>
 </head>
 <body>
+  <div class="bg-glow">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="grid-pattern"></div>
+
   <div class="container">
     <div class="badge">
       <span class="dot"></span>
@@ -136,28 +319,68 @@
 
     <h1>Work join karne se pahele ye 7 minute ka video dekhna compulsory hai</h1>
 
-    <div class="video-card">
-      <div class="video-wrapper">
-        <iframe
-          src="https://www.youtube.com/embed/fKjaBtz6LBY?rel=0&modestbranding=1&playsinline=1"
-          title="Watch Work Intro"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          referrerpolicy="strict-origin-when-cross-origin"
-          allowfullscreen>
-        </iframe>
-      </div>
+    <div class="video-card-outer">
+      <div class="video-card">
+        <div class="video-wrapper">
+          <div id="player"></div>
 
-      <div class="meta-row">
-        <span class="duration-tag">Video Duration: 07:19</span>
-        <a
-          class="fallback-link"
-          href="https://youtu.be/fKjaBtz6LBY"
-          target="_blank"
-          rel="noopener noreferrer">
-          Agar video play na ho, to YouTube par dekhein ↗
-        </a>
+          <!-- Video end hone ke baad ye attractive screen dikhegi -->
+          <div id="endOverlay" class="end-message-overlay">
+            <div class="call-icon-ring">📞</div>
+            <div class="end-badge">Video Complete ✓</div>
+            <div class="end-title">
+              Masterclass ke liye jisne aapko link diya unko call kijiye
+            </div>
+            <button class="rewatch-btn" onclick="replayVideo()">↻ Video dobara dekhein</button>
+          </div>
+        </div>
+
+        <div class="meta-row">
+          <span class="duration-tag">⏱ Duration: 07:19</span>
+          <a
+            class="fallback-link"
+            href="https://youtu.be/fKjaBtz6LBY"
+            target="_blank"
+            rel="noopener noreferrer">
+            Agar video play na ho, to YouTube par dekhein ↗
+          </a>
+        </div>
       </div>
     </div>
   </div>
+
+  <!-- YouTube IFrame Player API -->
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script>
+    var player;
+
+    function onYouTubeIframeAPIReady() {
+      player = new YT.Player('player', {
+        videoId: 'fKjaBtz6LBY',
+        playerVars: {
+          rel: 0,
+          modestbranding: 1,
+          playsinline: 1
+        },
+        events: {
+          'onStateChange': onPlayerStateChange
+        }
+      });
+    }
+
+    function onPlayerStateChange(event) {
+      if (event.data === YT.PlayerState.ENDED) {
+        document.getElementById('endOverlay').classList.add('show');
+      }
+    }
+
+    function replayVideo() {
+      document.getElementById('endOverlay').classList.remove('show');
+      if (player && typeof player.seekTo === 'function') {
+        player.seekTo(0);
+        player.playVideo();
+      }
+    }
+  </script>
 </body>
 </html>
